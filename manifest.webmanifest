@@ -1,0 +1,14 @@
+{
+  "name": "Pixel Pairs — 懷舊翻牌記憶",
+  "short_name": "Pixel Pairs",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#141624",
+  "theme_color": "#4f6ef7",
+  "icons": [
+    { "src": "./icons/app-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "./icons/app-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/app-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>懷舊翻牌記憶 — Pixel Pairs</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./engine.js"></script>
+  <script defer src="./audio.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./app.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1 data-text="title">懷舊翻牌記憶</h1>
+      <span class="badge" data-text="eraBadge">經典神經衰弱</span>
+    </div>
+    <div class="top-actions">
+      <button id="themeBtn" class="icon-btn" type="button" title="主題風格" aria-label="Theme">🎨</button>
+      <button id="muteBtn" class="icon-btn" type="button" title="音效開關 (M)" aria-label="Mute">🔊</button>
+      <button id="fullscreenBtn" class="icon-btn" type="button" title="全螢幕 (F)" aria-label="Fullscreen">⛶</button>
+      <button id="shareBtn" class="icon-btn" type="button" data-role="share" title="分享成績" aria-label="Share">↗</button>
+      <select id="lang" aria-label="Language"></select>
+      <button id="helpBtn" class="icon-btn" type="button" title="說明" aria-label="Help">?</button>
+    </div>
+  </header>
+
+  <main class="stage-shell">
+    <section id="playCol" class="play-col">
+      <button id="fsExitBtn" class="fs-exit-btn" type="button" hidden>✕ <span data-text="exitFs">離開全螢幕</span></button>
+      <div class="hud-bar">
+        <div class="hud-item"><span data-text="scoreLabel">分數</span><strong id="hudScore">0</strong></div>
+        <div class="hud-item"><span data-text="movesLabel">步數</span><strong id="hudMoves">0</strong></div>
+        <div class="hud-item"><span data-text="comboLabel">連擊</span><strong id="hudCombo">0</strong></div>
+        <div class="hud-item"><span data-text="timeLabel">時間</span><strong id="hudTime">00:00</strong></div>
+      </div>
+
+      <div class="board-wrap">
+        <div id="cardGrid" class="card-grid cols-4" role="grid" aria-label="Memory Cards"></div>
+
+        <div id="resultOverlay" class="overlay" hidden>
+          <div class="overlay-card">
+            <h2 id="resTitle" data-text="winTitle">全部配對成功！</h2>
+            <p id="resSub"></p>
+            <div class="overlay-btns">
+              <button id="playAgainBtn" class="primary-btn" type="button" data-text="playAgainBtn">再玩一局</button>
+              <button id="shareResBtn" class="secondary-btn" type="button" data-role="share" data-text="shareBtn">分享成績</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <div class="mode-picker" id="modePicker" role="group" aria-label="Grid Size">
+          <button type="button" class="mode-btn" data-mode="0">4×3</button>
+          <button type="button" class="mode-btn active" data-mode="1">4×4</button>
+          <button type="button" class="mode-btn" data-mode="2">6×4</button>
+        </div>
+        <button id="restartBtn" class="mini-btn" type="button" data-text="restartBtn">重洗牌</button>
+        <span class="key-hint" data-text="keyHint">方向鍵選牌 · 空白鍵翻牌 · F 全螢幕</span>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="helpDialog" class="modal" aria-labelledby="guide">
+    <div class="modal-head">
+      <h2 id="guide" data-text="helpTitle">玩法與電玩史</h2>
+      <button id="closeHelp" class="icon-btn" type="button" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="history-card">
+        <strong data-text="historyTitle">📜 一句話玩法歷史小卡</strong>
+        <p data-text="ruleHistory"></p>
+      </div>
+      <p data-text="helpRules"></p>
+      <!-- web:install -->
+      <section class="install-block">
+        <button id="update" class="secondary-btn" type="button" hidden data-text="checkUpdate">檢查更新並安裝</button>
+        <p data-text="browserUpdates"></p>
+        <span id="updateStatus" role="status"></span>
+        <a id="offline" class="secondary-btn" href="./offline.html" download="retro-pairs.html">
+          <span data-text="download">下載離線版 HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+        </a>
+        <p data-text="downloadHelp"></p>
+        <details id="versions">
+          <summary data-text="pastTitle">歷史版本</summary>
+          <div><span data-text="pastCurrent">目前版本</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+          <p data-text="pastHint"></p>
+          <p id="versionNotice" role="status" hidden></p>
+          <ul id="pastVersions"></ul>
+          <button id="allVersions" type="button" class="secondary-btn" data-text="pastAll" hidden>顯示全部版本</button>
+        </details>
+        <h3>iPhone / iPad</h3>
+        <p data-text="installApple"></p>
+        <h3>Android</h3>
+        <p data-text="installAndroid"></p>
+      </section>
+      <!-- /web:install -->
+      <footer class="legal-row">
+        <p data-text="author"></p>
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">更多工具 ↗</a> ·
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=retro-pairs&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">回報問題</a> ·
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      </footer>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" popover="manual" role="status" aria-live="polite"></div>
+</body>
+</html>
